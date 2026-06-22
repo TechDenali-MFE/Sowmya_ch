@@ -19,11 +19,12 @@ const App: React.FC<AppProps> = ({ options }: any) => {
 
   return (
     <>
-      This is My Widget
-
-      <button onClick={handleIncrease}>
-        Add To Cart
-      </button>
+      This is Sowmya Widget
+      <div>
+        <button onClick={handleIncrease}>
+          Add To Cart
+        </button>
+      </div>
     </>
   )
 };
