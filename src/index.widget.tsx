@@ -47,23 +47,19 @@ window.renderReactWidget = (config: string) => {
     return;
   }
 
-  // Read data attributes
   const dataOptions = getOptionsFromDataAttributes(container);
 
-  // JSON values override data attributes
   const finalOptions: WidgetOptions = {
     ...dataOptions,
     ...parsedOptions,
     containerElementId: containerId,
   } as WidgetOptions;
 
-  // Validate name
   if (!finalOptions.name) {
     console.error("Missing required field: name");
     return;
   }
 
-  // Unmount previous widget if it exists
   if (widgetRoots[containerId]) {
     widgetRoots[containerId].unmount();
   }

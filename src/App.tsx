@@ -6,10 +6,24 @@ interface AppProps {
 }
 
 const App: React.FC<AppProps> = ({ options }: any) => {
+  console.log(options)
+  const handleIncrease = () => {
+    const event = new CustomEvent("increase-counter", {
+      detail: {
+        value: 1,
+      },
+    });
+
+    window.dispatchEvent(event);
+  };
 
   return (
     <>
-      This is My Widget {options.name}
+      This is My Widget
+
+      <button onClick={handleIncrease}>
+        Add To Cart
+      </button>
     </>
   )
 };
